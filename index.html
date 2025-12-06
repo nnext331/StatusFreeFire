@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>NEXTSHOP | DASHBOARD PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root {
+    --primary: #24E3D7;
+    --secondary: #2979FF;
+    --bg: #030406;
+    --text: #EAF6FF;
+}
+
+/* =================== BODY =================== */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.logo {
+    width: 120px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 15px rgba(36,227,215,0.65));
+}
+
+/* =================== HEADER =================== */
+.dashboard-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary);
+    text-shadow: 0 0 12px rgba(36,227,215,0.6);
+    opacity: 0;
+    animation: fadeDown 1s forwards;
+}
+
+/* =================== PANELS =================== */
+.panel {
+    width: 380px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: rgba(20, 20, 25, 0.75);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(36,227,215,0.3);
+
+    box-shadow:
+        0 0 18px rgba(36,227,215,0.22),
+        0 0 25px rgba(41,121,255,0.18),
+        inset 0 0 12px rgba(255,255,255,0.03);
+
+    opacity: 0;
+    transform: translateY(35px);
+    animation: panelUp 0.65s ease forwards;
+}
+
+.panel:nth-of-type(3){ animation-delay: .15s; }
+.panel:nth-of-type(4){ animation-delay: .30s; }
+.panel:nth-of-type(5){ animation-delay: .45s; }
+.panel:nth-of-type(6){ animation-delay: .60s; }
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, var(--primary), var(--secondary), #7c3bff, var(--primary));
+    background-size: 400% 400%;
+    animation: glowmove 6s linear infinite;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* ICON */
+.program-icon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+    filter: drop-shadow(0 0 8px rgba(36,227,215,0.4));
+}
+
+/* TITLE */
+.title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-shadow: 0 0 8px rgba(36,227,215,0.5);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* =================== CLEAN TEXT =================== */
+.row {
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    text-shadow: none !important;
+    opacity: 1;
+}
+
+.label {
+    color: #FFFFFF;
+    font-weight: 800;
+    text-shadow: none !important;
+}
+
+.row span:last-child {
+    color: #FFFFFF;
+    font-weight: 800;
+    text-shadow: none !important;
+}
+
+/* =================== STATUS =================== */
+.status {
+    color: #3aff77;
+    font-weight: 900;
+    text-shadow: 0 0 3px rgba(0,255,110,0.4);
+}
+
+/* TIME */
+.update {
+    margin-top: 12px;
+    text-align: right;
+    color: var(--primary);
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* =================== DISCORD BUTTON 3D =================== */
+.discord-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 26px;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--text);
+    background: linear-gradient(145deg, #2979FF, #24E3D7);
+
+    border-radius: 14px;
+    text-align: center;
+
+    box-shadow:
+        0 8px 18px rgba(36,227,215,0.45),
+        0 0 25px rgba(41,121,255,0.4);
+
+    transform: perspective(500px) translateZ(0px);
+    transition: 0.25s ease;
+}
+
+.discord-btn:hover {
+    transform: perspective(500px) translateZ(20px) rotateX(6deg) rotateY(-6deg);
+    box-shadow:
+        0 15px 35px rgba(36,227,215,0.65),
+        0 0 35px rgba(41,121,255,0.65);
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    opacity: .7;
+}
+
+/* =================== ANIMATIONS =================== */
+@keyframes glowmove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes panelUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<img class="logo" src="https://img5.pic.in.th/file/secure-sv1/dd.webp">
+
+<div class="dashboard-title">NEXTSHOP STATUS DASHBOARD</div>
+
+<!-- PANEL 1 -->
+<div class="panel">
+    <img class="program-icon" src="https://img5.pic.in.th/file/secure-sv1/1-15.webp">
+    <div class="title">FF BYPASS UID</div>
+
+    <div class="row"><span class="label">ระบบ:</span><span class="status">🟢 ปลอดภัย</span></div>
+    <div class="row"><span class="label">เวอร์ชัน:</span><span>ล่าสุด</span></div>
+
+    <div class="update" id="t1"></div>
+</div>
+
+<!-- PANEL 2 -->
+<div class="panel">
+    <img class="program-icon" src="https://img2.pic.in.th/pic/Untitled-design-34.webp">
+    <div class="title">AIMBODY PC</div>
+
+    <div class="row"><span class="label">ระบบ:</span><span class="status">🟢 ปลอดภัย</span></div>
+    <div class="row"><span class="label">เวอร์ชัน:</span><span>ล่าสุด</span></div>
+
+    <div class="update" id="t2"></div>
+</div>
+
+<!-- PANEL 3 -->
+<div class="panel">
+    <img class="program-icon" src="https://img2.pic.in.th/pic/nn1.webp">
+    <div class="title">PANEL 2IN1</div>
+
+    <div class="row"><span class="label">ระบบ:</span><span class="status">🟢 ปลอดภัย</span></div>
+    <div class="row"><span class="label">เวอร์ชัน:</span><span>ล่าสุด</span></div>
+
+    <div class="update" id="t3"></div>
+</div>
+
+<!-- PANEL 4 -->
+<div class="panel">
+    <img class="program-icon" src="https://img5.pic.in.th/file/secure-sv1/dddassssss.webp">
+    <div class="title">มองทะลุ</div>
+
+    <div class="row"><span class="label">ระบบ:</span><span class="status">🟢 ปลอดภัย</span></div>
+    <div class="row"><span class="label">เวอร์ชัน:</span><span>ล่าสุด</span></div>
+
+    <div class="update" id="t4"></div>
+</div>
+
+<!-- DISCORD BUTTON -->
+<a class="discord-btn" href="https://discord.gg/HdGDpMApQt" target="_blank">
+JOIN DISCORD
+</a>
+
+<div class="footer">NEXTSHOP © 2025 • DEV SLIMX</div>
+
+<script>
+function updateTime(id){
+    const el = document.getElementById(id);
+    const now = new Date();
+    const t = now.toLocaleString("th-TH", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+    el.textContent = "อัปเดตล่าสุด: " + t;
+}
+
+["t1","t2","t3","t4"].forEach(updateTime);
+
+setInterval(()=>{
+    ["t1","t2","t3","t4"].forEach(updateTime);
+}, 2000);
+</script>
+
+</body>
+</html>
